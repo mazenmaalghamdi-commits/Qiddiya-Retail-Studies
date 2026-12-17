@@ -60,7 +60,7 @@ function filtered(box,keys,draw){
   const out=document.createElement('div');box.append(bar,out);
   const q=Object.assign(document.createElement('input'),{placeholder:'بحث بالاسم أو المدينة أو الفكرة'});
   const count=document.createElement('small');
-  function run(){const t=q.value.trim().toLowerCase();const list=items.filter(x=>Object.entries(sel).every(([k,v])=>!v||x[k]===v)&&(!t||[x.name,x.city,x.desc,x.loc].join(' ').toLowerCase().includes(t)));count.textContent=' '+list.length+' نتيجة';out.innerHTML=draw(list)}
+  function run(){const t=q.value.trim().toLowerCase();const list=items.filter(x=>Object.entries(sel).every(([k,v])=>!v||x[k]===v)&&(!t||[x.name,x.city,x.desc,x.loc,window.tr?[tr(x.city),tr(x.desc),tr(x.cat)].join(" "):""].join(' ').toLowerCase().includes(t)));count.textContent=' '+list.length+' نتيجة';out.innerHTML=draw(list)}
   keys.forEach(k=>{const vals=[...new Set(items.map(x=>x[k]).filter(Boolean))];if(vals.length<2)return;const g=document.createElement('div');g.className='g';g.innerHTML=`<b>${DATA.labels[k]}</b>`;
     ['',...vals].forEach(v=>{const b=document.createElement('button');b.textContent=v||'الكل';if(!v)b.className='on';b.onclick=()=>{sel[k]=v;g.querySelectorAll('button').forEach(y=>y.classList.toggle('on',y===b));run()};g.append(b)});bar.append(g)});
   q.oninput=run;const last=document.createElement('div');last.className='g';last.append(q,count);bar.append(last);run();
@@ -83,4 +83,4 @@ go(0);
 </script><style>.city{cursor:pointer}.city circle{fill:#7c4dffaa;stroke:#f6b41a;stroke-width:2}.city:hover circle{fill:#f6b41a}.city text{fill:#f1eefb;font-size:17px;text-anchor:middle}ol{padding-inline-start:20px}</style><script>function pick(c,ar){const l=DATA.items.filter(x=>x.cities.includes(c));document.getElementById('cityList').innerHTML=`<h2>${ar} (${l.length})</h2><div class="cards">${l.map(card).join('')}</div>`;document.getElementById('cityList').scrollIntoView({behavior:'smooth'})}</script><footer class="author"><style>.author{display:block;margin:48px auto 0;padding:28px 16px 32px;border-top:1px solid #332b63;background:#171334cc;text-align:center;font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;color:#b3acd4;font-size:15px;line-height:1.9;overflow-wrap:anywhere}.author p{margin:0}.author .who{color:#f1eefb;font-size:19px;font-weight:700}.author .who b{color:#f6b41a}.author .contact{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 28px;margin-top:8px}.author a{color:#20b4e6;text-decoration:none}.author a:hover,.author a:focus-visible{text-decoration:underline}</style>
 <p class="who">إعداد وتقديم: <b>مازن الغامدي</b> | مستشار عقاري تجاري</p>
 <p class="contact"><span>الجوال: <a href="tel:+966599966020" dir="ltr">0599966020</a></span><span>البريد الإلكتروني: <a href="mailto:mazen.m.a.alghamdi@gmail.com" dir="ltr">mazen.m.a.alghamdi@gmail.com</a></span></p></footer>
-</body></html>
+<script src="../i18n.js"></script></body></html>
